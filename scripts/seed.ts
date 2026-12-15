@@ -2003,6 +2003,48 @@ This course is still in draft while the cluster examples are rewritten against t
     `Created ${countRows(schema.comments)} lesson comments across ${countRows(schema.comments, isNull(schema.comments.parentId))} threads.`
   );
 
+  // ─── Bookmarks and Notes ───
+  // Emma (both courses) has a few of each so the Saved page has something to
+  // show across two Courses; Olivia has one of each to prove rows stay private.
+
+  db.insert(schema.bookmarks)
+    .values([
+      { userId: students[0].id, lessonId: course1LessonIds[7], createdAt: daysAgo(20) },
+      { userId: students[0].id, lessonId: course2LessonIds[1], createdAt: daysAgo(6) },
+      { userId: students[2].id, lessonId: course1LessonIds[2], createdAt: daysAgo(12) },
+    ])
+    .run();
+
+  db.insert(schema.notes)
+    .values([
+      {
+        userId: students[0].id,
+        lessonId: course1LessonIds[7],
+        body: "Generics = functions for types.\nRevisit the constraint example with `extends keyof`.",
+        createdAt: daysAgo(20),
+        updatedAt: daysAgo(4),
+      },
+      {
+        userId: students[0].id,
+        lessonId: course2LessonIds[1],
+        body: "Status codes: 4xx is the caller's fault, 5xx is mine. *Not* the other way round.",
+        createdAt: daysAgo(6),
+        updatedAt: daysAgo(6),
+      },
+      {
+        userId: students[2].id,
+        lessonId: course1LessonIds[2],
+        body: "# Remember to run tsc --watch while following along",
+        createdAt: daysAgo(12),
+        updatedAt: daysAgo(12),
+      },
+    ])
+    .run();
+
+  console.log(
+    `Created ${countRows(schema.bookmarks)} bookmarks and ${countRows(schema.notes)} notes.`
+  );
+
   // ─── Lesson Progress ───
 
   // Helper to mark lessons as complete
